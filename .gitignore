@@ -1,0 +1,53 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.bak
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+
+# .NET
+bin/
+obj/
+TestResults/
+*.nupkg
+*.snupkg
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local tooling
+.cache/
+.tmp/
