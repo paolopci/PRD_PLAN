@@ -6,22 +6,23 @@ Questo piano implementa quanto definito in `docs/PRD.md`.
 
 ## 2. Strategia generale
 
-Aggiornare in modo puntuale la skill locale `dotnet-task-decomposition`, aggiungendo al workflow uno step finale di archiviazione dei documenti. La validazione sara testuale: rilettura della skill e verifica delle stringhe chiave.
+Aggiornare la skill locale `dotnet-task-decomposition` con una regola di consenso iniziale. La validazione sara testuale tramite ricerca delle frasi chiave nella skill aggiornata, poi verranno archiviati PRD e PLAN correnti in `docs/History`.
 
 ## 3. Fasi
 
-### Phase 1 - Aggiornamento workflow di archiviazione
+### Phase 1 - Gate di consenso per task corposi
 
 **Obiettivo**
-Integrare nella skill la gestione di `docs/History` e la copia finale di `docs/PRD.md` e `docs/PLAN.md` con nomi univoci.
+Richiedere conferma esplicita prima di applicare la decomposizione documentale a task corposi, grandi, ambigui, rischiosi o multi-step.
 
 **Attivita**
 
-- Leggere la skill esistente.
-- Aggiungere uno step finale di archiviazione dopo l'aggiornamento del piano.
-- Aggiornare l'output finale richiesto includendo l'esito dell'archiviazione.
-- Verificare la presenza delle istruzioni tramite ricerca testuale.
-- Archiviare i documenti correnti in `docs/History` a completamento fase.
+- Aggiornare la skill con uno step iniziale di consenso.
+- Definire comportamento per risposta affermativa.
+- Definire comportamento per risposta negativa.
+- Mantenere il workflow esistente quando la skill viene accettata.
+- Validare testualmente la modifica.
+- Archiviare i documenti correnti in `docs/History`.
 
 **File attesi**
 
@@ -33,25 +34,26 @@ Integrare nella skill la gestione di `docs/History` e la copia finale di `docs/P
 
 **Validazione**
 
-- Verifica testuale delle istruzioni aggiunte alla skill.
-- Verifica esistenza dei file archiviati in `docs/History`.
+- Verifica testuale nella skill per consenso iniziale, risposta affermativa e risposta negativa.
+- Verifica esistenza dei file storici.
 
 **Definition of done**
 
-- La skill descrive controllo/creazione di `docs/History`.
-- La skill descrive copia di `docs/PRD.md` e `docs/PLAN.md` con nomi univoci.
-- Il piano riporta stato, file modificati, validazione ed esito.
+- La skill chiede conferma prima della decomposizione per task corposi.
+- La skill procede con PRD/PLAN solo con risposta affermativa.
+- La skill procede senza decomposizione documentale con risposta negativa.
+- Lo storico contiene PRD e PLAN finali.
 
 **Stato**
 COMPLETED
 
 **Note**
 
-- Skill aggiornata con step finale di archiviazione.
+- Skill aggiornata con step iniziale `Chiedere consenso per task corposi`.
 - Validazione testuale completata tramite `Select-String`.
 - File storici previsti:
-  - `docs/History/PRD-17_04_2026_085949.md`
-  - `docs/History/PLAN-17_04_2026_085949.md`
+  - `docs/History/PRD-17_04_2026_090806.md`
+  - `docs/History/PLAN-17_04_2026_090806.md`
 - Nessun codice applicativo coinvolto.
 
 ## 4. Dipendenze e blocchi
@@ -61,7 +63,7 @@ COMPLETED
 ## 5. Decision log
 
 - 2026-04-17: definita una sola fase perche la modifica e documentale e circoscritta.
-- 2026-04-17: aggiunto alla skill lo step `Archiviare i documenti a sviluppo completato`.
+- 2026-04-17: aggiunto gate di consenso prima della decomposizione documentale.
 
 ## 6. Stato complessivo
 
@@ -69,4 +71,4 @@ COMPLETED
 
 ## 7. Prossima azione
 
-Usare la skill aggiornata nei prossimi task multi-step; a sviluppo concluso, archiviare `docs/PRD.md` e `docs/PLAN.md` in `docs/History`.
+Applicare il gate di consenso nei prossimi task corposi: decomposizione solo con risposta affermativa, esecuzione diretta senza PRD/PLAN con risposta negativa.
